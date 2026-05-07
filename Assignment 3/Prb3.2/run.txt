@@ -1,0 +1,81 @@
+Make sure you have:
+
+Java SE Development Kit 8
+
+Check version:
+
+java -version
+
+✔ Output should show:
+
+1.8.x
+✅ STEP 2: Setup VS Code
+
+Install extensions:
+
+Extension Pack for Java
+✅ STEP 3: Project Folder Structure
+
+Create folder like:
+
+CORBA_Project/
+│
+├── uppercase.idl
+├── UppercaseImpl.java
+├── UppercaseServer.java
+├── UppercaseClient.java
+✅ STEP 4: Open Terminal in VS Code
+
+👉 In VS Code:
+
+Terminal → New Terminal
+✅ STEP 5: Generate Stub & Skeleton
+
+Run:
+
+idlj -fall uppercase.idl
+
+👉 This creates:
+
+UppercaseModule/
+   Uppercase.java
+   UppercaseHelper.java
+   UppercaseHolder.java
+   _UppercaseStub.java
+   UppercasePOA.java
+
+✔ VERY IMPORTANT STEP
+
+✅ STEP 6: Compile Everything
+javac *.java UppercaseModule/*.java
+✅ STEP 7: Start Naming Service (VERY IMPORTANT)
+orbd -ORBInitialPort 1050
+
+👉 Keep this terminal running
+
+✅ STEP 8: Run Server (New Terminal)
+
+Open another terminal in VS Code:
+
+java UppercaseServer -ORBInitialPort 1050 -ORBInitialHost localhost
+
+✔ Output:
+
+Uppercase Server ready...
+✅ STEP 9: Run Client (Another Terminal)
+java UppercaseClient -ORBInitialPort 1050 -ORBInitialHost localhost
+
+👉 Input:
+
+hello world
+
+👉 Output:
+
+HELLO WORLD
+🔥 IMPORTANT TERMINAL SETUP
+
+You will have 3 terminals open:
+
+Terminal 1 → orbd
+Terminal 2 → Server
+Terminal 3 → Client
